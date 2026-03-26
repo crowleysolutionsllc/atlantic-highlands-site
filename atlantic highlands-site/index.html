@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Atlantic Highlands Plumbing & Heating LLC | 732-939-6284</title>
+<meta name="description" content="Licensed plumbing & heating in Atlantic Highlands, NJ. Fast response, honest pricing, real local service. Call 732-939-6284." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: #fff; color: #1a1a1a; overflow-x: hidden; }
+
+:root {
+  --charcoal: #1e1e1e;
+  --charcoal2: #272727;
+  --charcoal3: #2f2f2f;
+  --blue: #0ea5e9;
+  --blue-dark: #0284c7;
+  --blue-glow: rgba(14,165,233,0.15);
+  --red: #ef4444;
+  --red-dark: #dc2626;
+  --white: #ffffff;
+  --offwhite: #f5f5f5;
+  --gray: #6b7280;
+  --border: #e5e7eb;
+  --border-dark: rgba(255,255,255,0.08);
+}
+
+/* ── UTIL ── */
+.container { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+.section-pad { padding: 96px 0; }
+.fade { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.fade.d1 { transition-delay: 0.09s; }
+.fade.d2 { transition-delay: 0.18s; }
+.fade.d3 { transition-delay: 0.27s; }
+.fade.d4 { transition-delay: 0.36s; }
+.fade.visible { opacity: 1; transform: none; }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--blue); font-size: 12px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 14px;
+}
+.eyebrow::before { content: ''; display: block; width: 28px; height: 2px; background: var(--blue); border-radius: 2px; }
+
+.section-title {
+  font-family: 'Oswald', sans-serif; font-weight: 700;
+  font-size: clamp(30px, 4.5vw, 48px); line-height: 1.08;
+  color: var(--charcoal); margin-bottom: 16px; letter-spacing: 0.5px;
+}
+.section-sub { font-size: 17px; color: var(--gray); line-height: 1.75; max-width: 560px; }
+
+/* ── MOBILE CALL BAR ── */
+.mobile-bar {
+  display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 500;
+  background: var(--red); padding: 16px 24px;
+  justify-content: center; align-items: center;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.25);
+}
+.mobile-bar a { color: #fff; font-weight: 800; font-size: 18px; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+  background: var(--charcoal); border-bottom: 1px solid rgba(255,255,255,0.07);
+  padding: 0 28px; transition: box-shadow 0.3s;
+}
+nav.shadow { box-shadow: 0 4px 28px rgba(0,0,0,0.5); }
+.nav-inner { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+
+/* Castle logo in nav */
+.nav-logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+.nav-logo-text { display: flex; flex-direction: column; }
+.nav-logo-name { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 16px; color: #fff; line-height: 1.2; letter-spacing: 0.5px; }
+.nav-logo-sub { font-size: 11px; color: rgba(255,255,255,0.4); font-weight: 500; }
+
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-links a { color: rgba(255,255,255,0.6); font-size: 14px; font-weight: 600; text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: #fff; }
+.nav-call {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--red); color: #fff !important; padding: 10px 22px;
+  border-radius: 6px; font-weight: 800 !important; font-size: 14px !important;
+  white-space: nowrap; transition: background 0.2s !important;
+}
+.nav-call:hover { background: var(--red-dark) !important; }
+.nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+
+/* ── SVG CASTLE LOGO ── */
+.castle-logo {
+  display: block;
+}
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh; padding-top: 72px;
+  background: var(--charcoal);
+  display: flex; align-items: center; position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 70% 50%, rgba(14,165,233,0.07) 0%, transparent 70%),
+              radial-gradient(ellipse 40% 50% at 10% 80%, rgba(14,165,233,0.04) 0%, transparent 60%);
+}
+.hero-lines {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-inner {
+  position: relative; z-index: 1; padding: 80px 0;
+  display: grid; grid-template-columns: 1fr 440px; gap: 60px; align-items: center;
+}
+
+/* Hero logo mark */
+.hero-logo-wrap { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+.hero-logo-text { display: flex; flex-direction: column; }
+.hero-logo-name { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 14px; color: rgba(255,255,255,0.55); letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.3; }
+.hero-logo-lic { font-size: 12px; color: rgba(255,255,255,0.35); font-weight: 500; }
+
+/* Live indicator */
+.live-badge { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 24px; }
+.live-dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; animation: blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.live-text { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.55); letter-spacing: 0.03em; }
+
+h1 {
+  font-family: 'Oswald', sans-serif; font-weight: 700;
+  font-size: clamp(40px, 6vw, 72px); line-height: 1.0;
+  color: #fff; margin-bottom: 22px; letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+h1 span { color: var(--blue); }
+.hero-sub { color: rgba(255,255,255,0.6); font-size: 18px; line-height: 1.7; margin-bottom: 36px; max-width: 520px; }
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
+
+.btn-call {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--red); color: #fff; font-weight: 800; font-size: 17px;
+  padding: 16px 32px; border-radius: 7px; text-decoration: none; border: none; cursor: pointer;
+  transition: background 0.2s, transform 0.15s; white-space: nowrap;
+  box-shadow: 0 6px 24px rgba(239,68,68,0.4);
+}
+.btn-call:hover { background: var(--red-dark); transform: translateY(-1px); }
+.btn-quote {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: rgba(255,255,255,0.85); font-weight: 700; font-size: 16px;
+  padding: 15px 28px; border-radius: 7px; text-decoration: none;
+  border: 1.5px solid rgba(255,255,255,0.25); transition: all 0.2s;
+}
+.btn-quote:hover { border-color: var(--blue); color: var(--blue); }
+
+.hero-trust { display: flex; gap: 26px; flex-wrap: wrap; }
+.trust-item { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.5); font-size: 13px; font-weight: 600; }
+.trust-check { width: 16px; height: 16px; background: rgba(14,165,233,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+/* ── HERO FORM CARD ── */
+.hero-card {
+  background: #fff; border-radius: 14px; padding: 36px 32px;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+}
+.card-title { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 22px; color: var(--charcoal); margin-bottom: 4px; letter-spacing: 0.5px; }
+.card-sub { font-size: 14px; color: var(--gray); margin-bottom: 22px; }
+label { display: block; font-size: 11px; font-weight: 700; color: var(--charcoal); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 5px; }
+input, textarea {
+  width: 100%; padding: 12px 14px; border: 1.5px solid var(--border);
+  border-radius: 6px; font-size: 15px; font-family: 'Inter', sans-serif;
+  color: var(--charcoal); background: var(--offwhite); transition: border-color 0.2s, background 0.2s;
+  outline: none; margin-bottom: 12px;
+}
+input:focus, textarea:focus { border-color: var(--blue); background: #fff; box-shadow: 0 0 0 3px rgba(14,165,233,0.1); }
+input::placeholder, textarea::placeholder { color: #9ca3af; }
+textarea { resize: vertical; min-height: 88px; margin-bottom: 0; }
+.submit-btn {
+  width: 100%; background: var(--charcoal); color: #fff; border: none; border-radius: 6px;
+  padding: 15px; font-family: 'Inter', sans-serif; font-weight: 800; font-size: 16px;
+  cursor: pointer; transition: background 0.2s; margin-top: 14px; letter-spacing: 0.2px;
+}
+.submit-btn:hover { background: var(--blue-dark); }
+.form-fine { font-size: 12px; color: var(--gray); text-align: center; margin-top: 10px; }
+.form-err { color: var(--red); font-size: 13px; font-weight: 600; margin-bottom: 10px; display: none; }
+.form-err.show { display: block; }
+.form-ok { display: none; text-align: center; padding: 28px 0; }
+.form-ok.show { display: block; }
+.form-body.gone { display: none; }
+
+/* ── STATS ── */
+.stats-bar { background: var(--charcoal2); border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); padding: 36px 0; }
+.stats-grid { display: grid; grid-template-columns: repeat(4,1fr); }
+.stat { text-align: center; padding: 0 16px; border-right: 1px solid rgba(255,255,255,0.07); }
+.stat:last-child { border: none; }
+.stat-num { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 42px; color: var(--blue); line-height: 1; letter-spacing: 0.5px; }
+.stat-label { font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 5px; font-weight: 500; }
+
+/* ── SERVICES ── */
+#services { background: var(--offwhite); }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 18px; margin-top: 52px; }
+.svc {
+  background: #fff; border-radius: 10px; padding: 28px 24px;
+  border: 1.5px solid var(--border); transition: all 0.22s; cursor: default;
+}
+.svc:hover { border-color: var(--blue); box-shadow: 0 8px 32px rgba(14,165,233,0.12); transform: translateY(-3px); }
+.svc-icon {
+  width: 50px; height: 50px; border-radius: 10px; background: rgba(14,165,233,0.08);
+  display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+}
+.svc-name { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 17px; color: var(--charcoal); margin-bottom: 8px; letter-spacing: 0.3px; }
+.svc-desc { font-size: 14px; color: var(--gray); line-height: 1.65; }
+.svc.emrg { border-color: rgba(239,68,68,0.2); }
+.svc.emrg .svc-icon { background: rgba(239,68,68,0.08); }
+.svc.emrg .svc-name { color: var(--red); }
+
+/* ── WHY ── */
+#why { background: var(--charcoal); }
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.why-photo { border-radius: 14px; overflow: hidden; position: relative; }
+.why-photo img { width: 100%; height: 460px; object-fit: cover; display: block; filter: brightness(0.88) saturate(0.9); }
+.why-badge {
+  position: absolute; bottom: 20px; left: 20px;
+  background: var(--charcoal); border: 1px solid rgba(14,165,233,0.3);
+  border-radius: 10px; padding: 16px 20px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+}
+.why-badge-num { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 28px; color: var(--blue); line-height: 1; }
+.why-badge-lbl { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 4px; line-height: 1.4; }
+#why .section-title { color: #fff; }
+#why .eyebrow { color: var(--blue); }
+#why .section-sub { color: rgba(255,255,255,0.5); }
+.why-list { margin-top: 36px; display: flex; flex-direction: column; gap: 22px; }
+.why-item { display: flex; gap: 16px; align-items: flex-start; }
+.why-item-icon {
+  width: 44px; height: 44px; border-radius: 9px; background: rgba(14,165,233,0.1);
+  border: 1px solid rgba(14,165,233,0.2);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+}
+.why-item-title { font-weight: 700; font-size: 16px; color: #fff; margin-bottom: 4px; }
+.why-item-desc { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.65; }
+
+/* ── REVIEWS ── */
+#reviews { background: var(--charcoal2); }
+#reviews .section-title { color: #fff; }
+#reviews .eyebrow { color: var(--blue); }
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 52px; }
+.review {
+  background: var(--charcoal3); border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px; padding: 28px 24px; transition: border-color 0.2s;
+}
+.review:hover { border-color: rgba(14,165,233,0.3); }
+.review-stars { display: flex; gap: 3px; margin-bottom: 16px; }
+.review-text { font-size: 15px; color: rgba(255,255,255,0.7); line-height: 1.75; margin-bottom: 22px; font-style: italic; }
+.review-author { display: flex; align-items: center; gap: 12px; }
+.review-av {
+  width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--blue-dark), #0369a1);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 16px; color: #fff;
+}
+.review-name { font-weight: 700; font-size: 14px; color: #fff; }
+.review-loc { font-size: 12px; color: rgba(255,255,255,0.35); margin-top: 2px; }
+.reviews-cta { margin-top: 48px; text-align: center; }
+.reviews-cta p { color: rgba(255,255,255,0.4); font-size: 15px; margin-bottom: 20px; }
+
+/* ── QUOTE ── */
+#quote { background: var(--offwhite); }
+.quote-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.quote-left p { font-size: 16px; color: var(--gray); line-height: 1.75; margin-bottom: 32px; }
+.q-checks { display: flex; flex-direction: column; gap: 14px; margin-bottom: 36px; }
+.q-check { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; color: var(--charcoal); }
+.emrg-box {
+  background: #fff; border: 1.5px solid rgba(239,68,68,0.2);
+  border-radius: 10px; padding: 20px 22px;
+}
+.emrg-label { font-size: 11px; font-weight: 800; color: var(--red); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+.emrg-box a {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 30px;
+  color: var(--charcoal); text-decoration: none; transition: color 0.2s;
+}
+.emrg-box a:hover { color: var(--red); }
+
+.quote-card { background: var(--charcoal); border-radius: 14px; padding: 40px 36px; box-shadow: 0 20px 56px rgba(0,0,0,0.15); }
+.quote-card label { color: rgba(255,255,255,0.55); }
+.quote-card input, .quote-card textarea { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1); color: #fff; }
+.quote-card input:focus, .quote-card textarea:focus { border-color: var(--blue); background: rgba(255,255,255,0.09); box-shadow: 0 0 0 3px rgba(14,165,233,0.15); }
+.quote-card input::placeholder, .quote-card textarea::placeholder { color: rgba(255,255,255,0.22); }
+.quote-card .submit-btn { background: var(--blue-dark); }
+.quote-card .submit-btn:hover { background: var(--blue); }
+.quote-card .form-fine { color: rgba(255,255,255,0.3); }
+.quote-card-title { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 24px; color: #fff; letter-spacing: 0.5px; margin-bottom: 4px; }
+.quote-card-sub { font-size: 14px; color: rgba(255,255,255,0.4); margin-bottom: 26px; }
+
+/* ── CONTACT ── */
+#contact { background: var(--charcoal); padding: 80px 0; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px; }
+.contact-lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); margin-bottom: 12px; }
+.contact-title { font-weight: 700; font-size: 17px; color: #fff; margin-bottom: 8px; }
+.contact-body { font-size: 15px; color: rgba(255,255,255,0.45); line-height: 1.75; }
+.contact-body a { color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
+.contact-body a:hover { color: #fff; }
+.contact-phone {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 30px;
+  color: #fff; text-decoration: none; margin-top: 10px; transition: color 0.2s;
+}
+.contact-phone:hover { color: var(--blue); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.tag { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.4); border: 1px solid rgba(255,255,255,0.1); border-radius: 100px; padding: 4px 12px; }
+
+/* ── FOOTER ── */
+footer { background: #141414; border-top: 1px solid rgba(255,255,255,0.06); padding: 28px; }
+.footer-inner { max-width: 1160px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-copy { color: rgba(255,255,255,0.3); font-size: 13px; line-height: 1.7; }
+.footer-copy strong { color: rgba(255,255,255,0.55); }
+.footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
+.footer-links a { color: rgba(255,255,255,0.3); font-size: 13px; text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: rgba(255,255,255,0.7); }
+.footer-cta a { display: flex; align-items: center; gap: 8px; background: var(--red); color: #fff; padding: 10px 20px; border-radius: 6px; font-weight: 800; font-size: 14px; text-decoration: none; transition: background 0.2s; }
+.footer-cta a:hover { background: var(--red-dark); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-card { max-width: 500px; }
+  .why-grid { grid-template-columns: 1fr; }
+  .why-photo { display: none; }
+  .quote-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr 1fr; }
+  .stats-grid { grid-template-columns: repeat(2,1fr); gap: 24px; }
+  .stat { border: none; }
+}
+@media (max-width: 620px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+  .mobile-bar { display: flex; }
+  body { padding-bottom: 62px; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .hero-btns { flex-direction: column; }
+  .hero-btns .btn-call, .hero-btns .btn-quote { justify-content: center; }
+  .footer-inner { flex-direction: column; text-align: center; }
+  .footer-links { justify-content: center; }
+  .section-pad { padding: 64px 0; }
+  .quote-card { padding: 26px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE BAR -->
+<div class="mobile-bar">
+  <a href="tel:7329396284">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.81a16 16 0 0 0 6.29 6.29l.95-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Tap to Call — 732-939-6284
+  </a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <!-- Mini castle SVG for nav -->
+      <svg class="castle-logo" width="48" height="32" viewBox="0 0 120 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Castle walls -->
+        <rect x="10" y="38" width="100" height="28" fill="white" rx="1"/>
+        <!-- Battlements bottom wall -->
+        <rect x="10" y="32" width="8" height="8" fill="white"/>
+        <rect x="22" y="32" width="8" height="8" fill="white"/>
+        <rect x="34" y="32" width="8" height="8" fill="white"/>
+        <rect x="46" y="32" width="8" height="8" fill="white"/>
+        <rect x="58" y="32" width="8" height="8" fill="white"/>
+        <rect x="70" y="32" width="8" height="8" fill="white"/>
+        <rect x="82" y="32" width="8" height="8" fill="white"/>
+        <rect x="94" y="32" width="8" height="8" fill="white"/>
+        <rect x="106" y="32" width="4" height="8" fill="white"/>
+        <!-- Left tower -->
+        <rect x="4" y="14" width="24" height="52" fill="white" rx="1"/>
+        <rect x="4" y="8" width="6" height="8" fill="white"/>
+        <rect x="14" y="8" width="6" height="8" fill="white"/>
+        <rect x="22" y="8" width="6" height="8" fill="white"/>
+        <!-- Left tower windows -->
+        <rect x="10" y="28" width="5" height="7" fill="#1e1e1e" rx="1"/>
+        <rect x="20" y="28" width="5" height="7" fill="#1e1e1e" rx="1"/>
+        <!-- Right tower -->
+        <rect x="92" y="18" width="24" height="48" fill="white" rx="1"/>
+        <rect x="92" y="12" width="6" height="8" fill="white"/>
+        <rect x="102" y="12" width="6" height="8" fill="white"/>
+        <rect x="112" y="12" width="4" height="8" fill="white"/>
+        <!-- Right tower windows -->
+        <rect x="96" y="32" width="5" height="7" fill="#1e1e1e" rx="1"/>
+        <rect x="106" y="32" width="5" height="7" fill="#1e1e1e" rx="1"/>
+        <!-- Center gate -->
+        <rect x="50" y="48" width="20" height="18" fill="#1e1e1e" rx="2"/>
+        <!-- Center tower small -->
+        <rect x="52" y="20" width="16" height="20" fill="white" rx="1"/>
+        <rect x="52" y="14" width="5" height="8" fill="white"/>
+        <rect x="60" y="14" width="5" height="8" fill="white"/>
+        <!-- Flag pole -->
+        <line x1="60" y1="2" x2="60" y2="20" stroke="white" stroke-width="1.5"/>
+        <polygon points="60,2 68,6 60,10" fill="#0ea5e9"/>
+        <!-- Blue accent line at bottom -->
+        <rect x="0" y="72" width="120" height="4" fill="#0ea5e9" rx="2"/>
+      </svg>
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">Atlantic Highlands P&H</span>
+        <span class="nav-logo-sub">Licensed & Insured · Lic# 12066</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#why">Why Us</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#quote">Free Quote</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:7329396284" class="nav-call">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.81a16 16 0 0 0 6.29 6.29l.95-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        732-939-6284
+      </a>
+    </div>
+    <button class="nav-toggle" id="navToggle">
+      <svg width="24" height="24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <div id="mobileNav" style="display:none;background:var(--charcoal2);border-top:1px solid rgba(255,255,255,0.08);padding:16px 28px 24px;">
+    <a href="#services" class="mnav" style="display:block;padding:13px 0;font-weight:600;color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.07);">Services</a>
+    <a href="#why" class="mnav" style="display:block;padding:13px 0;font-weight:600;color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.07);">Why Us</a>
+    <a href="#reviews" class="mnav" style="display:block;padding:13px 0;font-weight:600;color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.07);">Reviews</a>
+    <a href="#quote" class="mnav" style="display:block;padding:13px 0;font-weight:600;color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.07);">Free Quote</a>
+    <a href="#contact" class="mnav" style="display:block;padding:13px 0;font-weight:600;color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.07);">Contact</a>
+    <a href="tel:7329396284" style="display:flex;align-items:center;justify-content:center;gap:9px;margin-top:16px;background:var(--red);color:#fff;padding:14px;border-radius:7px;font-weight:800;font-size:16px;text-decoration:none;">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.81a16 16 0 0 0 6.29 6.29l.95-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Call Now: 732-939-6284
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <!-- Left -->
+      <div class="fade">
+        <!-- Full castle logo in hero -->
+        <div class="hero-logo-wrap">
+          <svg width="80" height="56" viewBox="0 0 200 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Castle walls -->
+            <rect x="18" y="65" width="164" height="46" fill="white" rx="1"/>
+            <!-- Battlements -->
+            <rect x="18" y="54" width="13" height="13" fill="white"/>
+            <rect x="36" y="54" width="13" height="13" fill="white"/>
+            <rect x="54" y="54" width="13" height="13" fill="white"/>
+            <rect x="72" y="54" width="13" height="13" fill="white"/>
+            <rect x="90" y="54" width="13" height="13" fill="white"/>
+            <rect x="108" y="54" width="13" height="13" fill="white"/>
+            <rect x="126" y="54" width="13" height="13" fill="white"/>
+            <rect x="144" y="54" width="13" height="13" fill="white"/>
+            <rect x="162" y="54" width="13" height="13" fill="white"/>
+            <!-- Left tower -->
+            <rect x="6" y="22" width="40" height="89" fill="white" rx="1"/>
+            <rect x="6" y="10" width="10" height="14" fill="white"/>
+            <rect x="20" y="10" width="10" height="14" fill="white"/>
+            <rect x="34" y="10" width="10" height="14" fill="white"/>
+            <rect x="12" y="44" width="9" height="12" fill="#1e1e1e" rx="1"/>
+            <rect x="26" y="44" width="9" height="12" fill="#1e1e1e" rx="1"/>
+            <!-- Right tower -->
+            <rect x="154" y="30" width="40" height="81" fill="white" rx="1"/>
+            <rect x="154" y="18" width="10" height="14" fill="white"/>
+            <rect x="168" y="18" width="10" height="14" fill="white"/>
+            <rect x="182" y="18" width="10" height="14" fill="white"/>
+            <rect x="160" y="52" width="9" height="12" fill="#1e1e1e" rx="1"/>
+            <rect x="174" y="52" width="9" height="12" fill="#1e1e1e" rx="1"/>
+            <!-- Center gate -->
+            <rect x="85" y="82" width="30" height="29" fill="#1e1e1e" rx="2"/>
+            <!-- Center tower -->
+            <rect x="83" y="34" width="34" height="34" fill="white" rx="1"/>
+            <rect x="83" y="22" width="10" height="14" fill="white"/>
+            <rect x="96" y="22" width="10" height="14" fill="white"/>
+            <rect x="109" y="22" width="8" height="14" fill="white"/>
+            <!-- Flag pole -->
+            <line x1="100" y1="2" x2="100" y2="34" stroke="white" stroke-width="2"/>
+            <polygon points="100,2 116,8 100,14" fill="#0ea5e9"/>
+            <!-- Blue base line -->
+            <rect x="0" y="120" width="200" height="6" fill="#0ea5e9" rx="3"/>
+            <!-- Arched top text hint via blue accent -->
+            <path d="M20 8 Q100 -4 180 8" stroke="#0ea5e9" stroke-width="2" fill="none" stroke-dasharray="4 3" opacity="0.4"/>
+          </svg>
+          <div class="hero-logo-text">
+            <div class="hero-logo-name">Atlantic Highlands<br>Plumbing & Heating LLC</div>
+            <div class="hero-logo-lic">Lic# 12066 · Monmouth County, NJ</div>
+          </div>
+        </div>
+
+        <div class="live-badge">
+          <div class="live-dot"></div>
+          <span class="live-text">Licensed · Insured · Available Now</span>
+        </div>
+
+        <h1>Fast, Honest<br><span>Plumbing</span><br>&amp; Heating</h1>
+        <p class="hero-sub">Leak repairs, water heaters, drain cleaning, and heating service for homes across Atlantic Highlands and all of Monmouth County. We show up, do it right, and leave your home clean.</p>
+
+        <div class="hero-btns">
+          <a href="tel:7329396284" class="btn-call">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.81a16 16 0 0 0 6.29 6.29l.95-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Call Now: 732-939-6284
+          </a>
+          <a href="#quote" class="btn-quote">Get a Free Quote</a>
+        </div>
+
+        <div class="hero-trust">
+          <div class="trust-item"><div class="trust-check"><svg width="9" height="9" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Licensed & Insured</div>
+          <div class="trust-item"><div class="trust-check"><svg width="9" height="9" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Same-Day Response</div>
+          <div class="trust-item"><div class="trust-check"><svg width="9" height="9" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>24/7 Emergencies</div>
+          <div class="trust-item"><div class="trust-check"><svg width="9" height="9" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Upfront Pricing</div>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <div class="fade d2">
+        <div class="hero-card">
+          <div class="card-title">Get a Free Quote</div>
+          <div class="card-sub">We'll respond within the hour.</div>
+          <div class="form-ok" id="heroOk">
+            <svg width="52" height="52" fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" style="margin:0 auto 14px"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <div style="font-family:'Oswald',sans-serif;font-weight:700;font-size:20px;color:var(--charcoal);margin-bottom:8px;">Got Your Request!</div>
+            <p style="font-size:14px;color:var(--gray);">We'll call you back shortly. Urgent? Call <a href="tel:7329396284" style="color:var(--blue);font-weight:700;">732-939-6284</a> now.</p>
+          </div>
+          <form class="form-body" id="heroForm" action="contact.php" method="POST" onsubmit="return vf(this,'heroOk','heroErr')">
+            <input type="hidden" name="form_source" value="Hero Form" />
+            <p class="form-err" id="heroErr">Please fill in all required fields.</p>
+            <label>Full Name *</label>
+            <input type="text" name="name" placeholder="John Smith" />
+            <label>Phone Number *</label>
+            <input type="tel" name="phone" placeholder="(732) 000-0000" />
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="john@email.com" />
+            <label>Describe the Problem *</label>
+            <textarea name="message" placeholder="e.g. Leak under sink, no hot water, clogged drain..."></textarea>
+            <button type="submit" class="submit-btn">Request My Free Quote →</button>
+            <p class="form-fine">No spam. We only contact you about your request.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat fade"><div class="stat-num">24/7</div><div class="stat-label">Emergency Service</div></div>
+      <div class="stat fade d1"><div class="stat-num">10+</div><div class="stat-label">Years in Monmouth County</div></div>
+      <div class="stat fade d2"><div class="stat-num">100%</div><div class="stat-label">Licensed & Insured</div></div>
+      <div class="stat fade d3"><div class="stat-num">5★</div><div class="stat-label">Google Rated</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="section-pad">
+  <div class="container">
+    <div class="fade">
+      <div class="eyebrow">Our Services</div>
+      <h2 class="section-title">Everything Plumbing & Heating</h2>
+      <p class="section-sub">Residential and light commercial work throughout Atlantic Highlands and Monmouth County, NJ.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc fade">
+        <div class="svc-icon"><svg width="24" height="24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div>
+        <div class="svc-name">Leak Detection & Repair</div>
+        <p class="svc-desc">Fast identification and repair of pipe leaks, slab leaks, and hidden water damage before small problems become big ones.</p>
+      </div>
+      <div class="svc fade d1">
+        <div class="svc-icon"><svg width="24" height="24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
+        <div class="svc-name">Drain Cleaning</div>
+        <p class="svc-desc">Clogged sink, shower, or main sewer line? We clear blockages thoroughly and restore proper flow fast.</p>
+      </div>
+      <div class="svc fade d2">
+        <div class="svc-icon"><svg width="24" height="24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M9 4v16M15 4v16M4 9h16M4 15h16"/></svg></div>
+        <div class="svc-name">Water Heater Repair & Install</div>
+        <p class="svc-desc">No hot water? We repair and replace all types of water heaters — tank and tankless — with competitive pricing and clean installs.</p>
+      </div>
+      <div class="svc fade d3">
+        <div class="svc-icon"><svg width="24" height="24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div>
+        <div class="svc-name">Toilet, Faucet & Sink Repairs</div>
+        <p class="svc-desc">Running toilets, dripping faucets, broken fixtures — small problems fixed right the first time, no callbacks needed.</p>
+      </div>
+      <div class="svc fade d4">
+        <div class="svc-icon"><svg width="24" height="24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <div class="svc-name">Pipe Repair & Replacement</div>
+        <p class="svc-desc">Burst pipes, corroded lines, full repiping — handled safely, neatly, and with minimal disruption to your home.</p>
+      </div>
+      <div class="svc fade">
+        <div class="svc-icon"><svg width="24" height="24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 17h18M3 12h18M8 7h.01M12 7h.01M16 7h.01M5 21h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2z"/></svg></div>
+        <div class="svc-name">Heating Services</div>
+        <p class="svc-desc">Boiler repair, baseboard heat, and heating system maintenance to keep your home warm and efficient all winter.</p>
+      </div>
+      <div class="svc emrg fade d1">
+        <div class="svc-icon"><svg width="24" height="24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+        <div class="svc-name">Emergency Plumbing</div>
+        <p class="svc-desc">Plumbing emergencies don't keep business hours. Call us anytime — we'll be there as fast as possible.</p>
+      </div>
+      <div class="svc fade d2">
+        <div class="svc-icon"><svg width="24" height="24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <div class="svc-name">General Residential Plumbing</div>
+        <p class="svc-desc">Full-service residential plumbing for homeowners in Atlantic Highlands, Middletown, Keyport, and all of Monmouth County.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" class="section-pad">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-photo fade">
+        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=900&q=85" alt="Professional plumber at work" />
+        <div class="why-badge">
+          <div class="why-badge-num">Lic# 12066</div>
+          <div class="why-badge-lbl">NJ Licensed &amp; Insured<br>Plumbing &amp; Heating</div>
+        </div>
+      </div>
+      <div>
+        <div class="fade">
+          <div class="eyebrow">Why Choose Us</div>
+          <h2 class="section-title" style="color:#fff;">A Local Team You Can Actually Count On</h2>
+          <p class="section-sub">We're not a franchise. We're a local licensed team that answers the phone, shows up when we say we will, and stands behind every job.</p>
+        </div>
+        <div class="why-list">
+          <div class="why-item fade d1">
+            <div class="why-item-icon"><svg width="20" height="20" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div><div class="why-item-title">Fast, Dependable Response</div><div class="why-item-desc">We answer calls and arrive on time. Customers consistently note we showed up within hours — sometimes within the hour.</div></div>
+          </div>
+          <div class="why-item fade d2">
+            <div class="why-item-icon"><svg width="20" height="20" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div><div class="why-item-title">Licensed, Insured & Experienced</div><div class="why-item-desc">Fully licensed NJ plumber (Lic# 12066) with years of experience on residential and light commercial work across Monmouth County.</div></div>
+          </div>
+          <div class="why-item fade d3">
+            <div class="why-item-icon"><svg width="20" height="20" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            <div><div class="why-item-title">Competitive, Honest Pricing</div><div class="why-item-desc">Customers consistently note our rates beat the competition. We give you a clear price before any work starts — no surprise bills.</div></div>
+          </div>
+          <div class="why-item fade d4">
+            <div class="why-item-icon"><svg width="20" height="20" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+            <div><div class="why-item-title">We Leave Your Home Spotless</div><div class="why-item-desc">Multiple customers have noted we left their space cleaner than when we arrived. We treat your home with respect, every time.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="section-pad">
+  <div class="container">
+    <div class="fade" style="text-align:center;">
+      <div class="eyebrow" style="justify-content:center;">Google Reviews</div>
+      <h2 class="section-title" style="color:#fff;">What Customers Say</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,0.45);margin:0 auto;">Real reviews from homeowners across Atlantic Highlands and Monmouth County.</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review fade">
+        <div class="review-stars">
+          <svg width="15" height="15" fill="#f59e0b" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" fill="#f59e0b" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" fill="#f59e0b" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" fill="#f59e0b" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" fill="#f59e0b" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="review-text">"Needed our water heater replaced. Called Drew and he arranged for his team to arrive the next day. Dan and Mario showed up as promised. They removed the old water heater, installed the new one and made sure everything was running perfectly. They did a great job and I highly recommend them!"</p>
+        <div class="review-author">
+          <div class="review-av">J</div>
+          <div>
+            <div class="review-name">Joe Tartaglia</div>
+            <div class="review-loc">Atlantic Highlands, NJ · 5 months ago</div>
+          </div>
+        </div>
+      </div>
+      <div class="review fade d1">
+        <div class="review-stars">
+          <svg width="15" height="15" fill="#f59e0b" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" fill="#f59e0b" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" fill="#f59e0b" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" fill="#f59e0b" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" fill="#f59e0b" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="review-text">"The price they gave me was significantly better than the other two companies I got estimates from. Dan came and was extremely helpful with my questions and did a great install. They were punctual and left the area cleaner than it was before! Can't recommend enough!"</p>
+        <div class="review-author">
+          <div class="review-av">L</div>
+          <div>
+            <div class="review-name">Liz Maser</div>
+            <div class="review-loc">Monmouth County · Local Guide · Verified</div>
+          </div>
+        </div>
+      </div>
+      <div class="review fade d2">
+        <div class="review-stars">
+          <svg width="15" height="15" fill="#f59e0b" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" fill="#f59e0b" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" fill="#f59e0b" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" fill="#f59e0b" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" fill="#f59e0b" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="review-text">"Drew came within an hour of speaking to me. He knew I was anxious. He was thorough, knowledgeable and prompt. He will be returning tomorrow to finish up the work. Very professional and kind. Highly recommend!!"</p>
+        <div class="review-author">
+          <div class="review-av">D</div>
+          <div>
+            <div class="review-name">Denise Keegan</div>
+            <div class="review-loc">Atlantic Highlands, NJ · Verified Customer</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-cta fade">
+      <p>Serving Atlantic Highlands, Middletown, Keyport, Keansburg, Aberdeen, Red Bank &amp; all of Monmouth County.</p>
+      <a href="tel:7329396284" class="btn-call" style="display:inline-flex;">
+        <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.81a16 16 0 0 0 6.29 6.29l.95-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call Now: 732-939-6284
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section id="quote" class="section-pad">
+  <div class="container">
+    <div class="quote-grid">
+      <div class="fade">
+        <div class="eyebrow">Free Estimates</div>
+        <h2 class="section-title">Need a Plumber?<br>Get a Free Quote.</h2>
+        <p>Fill out the form and we'll get back to you quickly with honest pricing. No obligation, no pressure — just a straight answer.</p>
+        <div class="q-checks">
+          <div class="q-check"><svg width="20" height="20" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Free estimates — no obligation</div>
+          <div class="q-check"><svg width="20" height="20" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Fast response — usually within the hour</div>
+          <div class="q-check"><svg width="20" height="20" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Competitive, transparent pricing</div>
+          <div class="q-check"><svg width="20" height="20" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>NJ Licensed Plumber · Lic# 12066</div>
+        </div>
+        <div class="emrg-box">
+          <div class="emrg-label">⚡ Emergency? Call Directly</div>
+          <a href="tel:7329396284">
+            <svg width="24" height="24" fill="none" stroke="var(--red)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.81a16 16 0 0 0 6.29 6.29l.95-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            732-939-6284
+          </a>
+        </div>
+      </div>
+      <div class="fade d2">
+        <div class="quote-card">
+          <div class="quote-card-title">Request a Free Quote</div>
+          <div class="quote-card-sub">We respond within the hour during business hours.</div>
+          <div class="form-ok" id="quoteOk">
+            <svg width="52" height="52" fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" style="margin:0 auto 14px"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <div style="font-family:'Oswald',sans-serif;font-weight:700;font-size:20px;color:#fff;margin-bottom:8px;">Quote Request Sent!</div>
+            <p style="font-size:14px;color:rgba(255,255,255,0.45);">We'll be in touch shortly. Urgent? Call <a href="tel:7329396284" style="color:var(--blue);font-weight:700;">732-939-6284</a>.</p>
+          </div>
+          <form class="form-body" id="quoteForm" action="contact.php" method="POST" onsubmit="return vf(this,'quoteOk','quoteErr')">
+            <input type="hidden" name="form_source" value="Quote Section Form" />
+            <p class="form-err" id="quoteErr">Please fill in all required fields.</p>
+            <label>Full Name *</label>
+            <input type="text" name="name" placeholder="John Smith" />
+            <label>Phone Number *</label>
+            <input type="tel" name="phone" placeholder="(732) 000-0000" />
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="john@email.com" />
+            <label>Describe the Problem *</label>
+            <textarea name="message" placeholder="e.g. Leak under sink, no hot water, clogged drain..."></textarea>
+            <button type="submit" class="submit-btn">Request My Free Quote →</button>
+            <p class="form-fine">No spam. We only contact you about your request.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--charcoal);padding:80px 0;">
+  <div class="container">
+    <div class="fade" style="margin-bottom:52px;">
+      <div class="eyebrow">Contact & Location</div>
+      <h2 class="section-title" style="color:#fff;">Get in Touch</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="fade">
+        <div class="contact-lbl">Call or Text</div>
+        <div class="contact-title">We Answer the Phone</div>
+        <a href="tel:7329396284" class="contact-phone">
+          <svg width="26" height="26" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.81a16 16 0 0 0 6.29 6.29l.95-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          732-939-6284
+        </a>
+        <p class="contact-body" style="margin-top:10px;">24/7 for emergencies<br>Mon–Fri 7am–6pm regular hours</p>
+      </div>
+      <div class="fade d1">
+        <div class="contact-lbl">Address</div>
+        <div class="contact-title">103 Bay Ave</div>
+        <p class="contact-body">Atlantic Highlands, NJ 07716<br><a href="https://maps.google.com/?q=103+Bay+Ave+Atlantic+Highlands+NJ+07716" target="_blank">Open in Google Maps →</a></p>
+      </div>
+      <div class="fade d2">
+        <div class="contact-lbl">Service Area</div>
+        <div class="contact-title">All of Monmouth County</div>
+        <div class="tags">
+          <span class="tag">Atlantic Highlands</span>
+          <span class="tag">Middletown</span>
+          <span class="tag">Keyport</span>
+          <span class="tag">Keansburg</span>
+          <span class="tag">Aberdeen</span>
+          <span class="tag">Leonardo</span>
+          <span class="tag">Highlands</span>
+          <span class="tag">Red Bank</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-copy">
+      <strong>Atlantic Highlands Plumbing & Heating LLC</strong><br>
+      103 Bay Ave · Atlantic Highlands, NJ 07716 · Lic# 12066<br>
+      © 2025 Atlantic Highlands Plumbing & Heating LLC. All rights reserved.
+    </div>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#why">Why Us</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#quote">Free Quote</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-cta">
+      <a href="tel:7329396284">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.81a16 16 0 0 0 6.29 6.29l.95-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        732-939-6284
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav shadow
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('shadow', window.scrollY > 20);
+  });
+
+  // Mobile nav
+  const toggle = document.getElementById('navToggle');
+  const mNav = document.getElementById('mobileNav');
+  toggle.addEventListener('click', () => { mNav.style.display = mNav.style.display === 'none' ? 'block' : 'none'; });
+  document.querySelectorAll('.mnav').forEach(l => l.addEventListener('click', () => { mNav.style.display = 'none'; }));
+
+  // Fade observer
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+
+  // Form validation
+  function vf(form, okId, errId) {
+    const name    = form.querySelector('[name="name"]').value.trim();
+    const phone   = form.querySelector('[name="phone"]').value.trim();
+    const message = form.querySelector('[name="message"]').value.trim();
+    const err     = document.getElementById(errId);
+    if (!name || !phone || !message) { err.classList.add('show'); return false; }
+    err.classList.remove('show');
+    const btn = form.querySelector('.submit-btn');
+    if (btn) { btn.textContent = 'Sending...'; btn.disabled = true; }
+    return true;
+  }
+
+  // Handle ?status= after PHP redirect
+  const sp = new URLSearchParams(window.location.search);
+  if (sp.get('status') === 'success') {
+    document.querySelectorAll('.form-body').forEach(f => f.classList.add('gone'));
+    document.querySelectorAll('.form-ok').forEach(f => f.classList.add('show'));
+    document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+    history.replaceState(null, '', window.location.pathname + '#quote');
+  }
+</script>
+</body>
+</html>
